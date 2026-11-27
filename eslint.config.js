@@ -53,6 +53,17 @@ export default tseslint.config(
     rules: { 'vue/multi-word-component-names': 'off' },
   },
   {
+    // These two components have a single root element, so an inline disable comment would turn the
+    // template into a fragment. Their root `mouseenter/mouseleave/focusin/focusout` listeners only
+    // track hover/focus (tooltip visibility, toast timer pause); they expose no action. The actual
+    // controls (the trigger, the dismiss button) are separate focusable elements.
+    files: [
+      'packages/ui/src/components/TsTooltip/TsTooltip.vue',
+      'packages/ui/src/components/TsToast/TsToast.vue',
+    ],
+    rules: { 'vuejs-accessibility/no-static-element-interactions': 'off' },
+  },
+  {
     // Tests and stories define several tiny helper components inline on purpose.
     files: ['**/*.test.ts', '**/*.stories.ts'],
     rules: { 'vue/one-component-per-file': 'off' },

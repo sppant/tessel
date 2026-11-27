@@ -106,7 +106,6 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <!-- eslint-disable-next-line vuejs-accessibility/no-static-element-interactions -- Hover/focus listeners only pause the auto-dismiss timer; the dismiss button is the interactive control. -->
   <div
     :role="role"
     :data-variant="variant"

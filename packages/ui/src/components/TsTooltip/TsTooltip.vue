@@ -106,7 +106,6 @@ const positionClass = computed(
 </script>
 
 <template>
-  <!-- eslint-disable-next-line vuejs-accessibility/no-static-element-interactions -- Hover/focus listeners only track visibility; the wrapper itself exposes no action. -->
   <span
     ref="wrapper"
     class="relative inline-flex font-sans"

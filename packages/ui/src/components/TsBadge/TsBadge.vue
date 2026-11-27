@@ -1,0 +1,31 @@
+<script setup lang="ts">
+import { computed } from 'vue'
+
+/** Props for TsBadge. */
+export interface TsBadgeProps {
+  /** Visual tone of the badge. Colour is never the only carrier of meaning: always provide text in the default slot. */
+  variant?: 'neutral' | 'primary' | 'success' | 'warning' | 'danger' | 'info'
+}
+
+const props = withDefaults(defineProps<TsBadgeProps>(), {
+  variant: 'neutral',
+})
+
+const variantClasses: Record<NonNullable<TsBadgeProps['variant']>, string> = {
+  neutral: 'bg-subtle text-fg border-border',
+  primary: 'bg-primary-subtle text-primary border-primary',
+  success: 'bg-success-subtle text-success border-success',
+  warning: 'bg-warning-subtle text-warning border-warning',
+  danger: 'bg-danger-subtle text-danger border-danger',
+  info: 'bg-info-subtle text-info border-info',
+}
+
+const classes = computed(() => [
+  'inline-flex items-center rounded-full border px-2 py-1 text-xs font-sans font-medium leading-none whitespace-nowrap',
+  variantClasses[props.variant],
+])
+</script>
+
+<template>
+  <span :class="classes" :data-variant="variant"><slot /></span>
+</template>

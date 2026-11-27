@@ -12,16 +12,16 @@ const props = withDefaults(defineProps<TsBadgeProps>(), {
 })
 
 const variantClasses: Record<NonNullable<TsBadgeProps['variant']>, string> = {
-  neutral: 'bg-subtle text-fg border-border',
-  primary: 'bg-primary-subtle text-primary border-primary',
-  success: 'bg-success-subtle text-success border-success',
-  warning: 'bg-warning-subtle text-warning border-warning',
-  danger: 'bg-danger-subtle text-danger border-danger',
-  info: 'bg-info-subtle text-info border-info',
+  neutral: 'bg-subtle text-fg-muted border-border',
+  primary: 'bg-primary-subtle text-primary border-primary/30',
+  success: 'bg-success-subtle text-success border-success/30',
+  warning: 'bg-warning-subtle text-warning border-warning/30',
+  danger: 'bg-danger-subtle text-danger border-danger/30',
+  info: 'bg-info-subtle text-info border-info/30',
 }
 
 const classes = computed(() => [
-  'inline-flex items-center rounded-full border px-2 py-1 text-xs font-sans font-medium leading-none whitespace-nowrap',
+  'inline-flex items-center rounded-full border px-2.5 py-1 text-xs font-sans font-semibold uppercase tracking-wider leading-none whitespace-nowrap',
   variantClasses[props.variant],
 ])
 </script>

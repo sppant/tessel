@@ -37,8 +37,9 @@ function onClick(event: MouseEvent): void {
 }
 
 const variantClasses = {
-  primary: 'bg-primary text-primary-fg border border-transparent hover:bg-primary-hover',
-  secondary: 'bg-surface text-fg border border-border-strong hover:bg-subtle',
+  primary:
+    'bg-primary text-primary-fg border border-transparent shadow-glow hover:bg-primary-hover',
+  secondary: 'bg-surface text-fg border border-border hover:border-border-strong hover:bg-subtle',
   ghost: 'bg-transparent text-fg border border-transparent hover:bg-subtle',
   danger: 'bg-danger text-danger-fg border border-transparent hover:bg-danger-hover',
 } as const
@@ -50,8 +51,8 @@ const sizeClasses = {
 } as const
 
 const classes = computed(() => [
-  'inline-flex items-center justify-center font-sans font-medium rounded-md select-none',
-  'transition-colors duration-fast ease-standard',
+  'inline-flex items-center justify-center font-sans font-semibold tracking-tight rounded-md select-none',
+  'transition duration-fast ease-standard active:scale-[0.98]',
   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-bg',
   'disabled:opacity-60 disabled:cursor-not-allowed',
   props.loading ? 'cursor-progress' : '',

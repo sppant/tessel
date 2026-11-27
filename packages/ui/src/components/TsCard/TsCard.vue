@@ -15,8 +15,8 @@ const props = withDefaults(defineProps<TsCardProps>(), {
 })
 
 const classes = computed(() => [
-  'bg-surface-raised text-fg rounded-lg font-sans',
-  props.variant === 'elevated' ? 'shadow-md' : 'border border-border',
+  'text-fg rounded-lg font-sans border border-border',
+  props.variant === 'elevated' ? 'bg-surface shadow-md' : 'bg-transparent',
 ])
 </script>
 

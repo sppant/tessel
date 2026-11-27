@@ -55,7 +55,7 @@ const spaces = ['0', '1', '2', '3', '4', '5', '6', '8', '10', '12', '16'].map(
   (n) => `--ts-space-${n}`,
 )
 const radii = ['sm', 'md', 'lg', 'xl', 'full'].map((n) => `--ts-radius-${n}`)
-const shadows = ['sm', 'md', 'lg', 'focus'].map((n) => `--ts-shadow-${n}`)
+const shadows = ['sm', 'md', 'lg', 'glow', 'focus'].map((n) => `--ts-shadow-${n}`)
 const textSizes = ['xs', 'sm', 'base', 'lg', 'xl', '2xl', '3xl'].map((n) => `--ts-text-${n}`)
 const fonts = ['--ts-font-display', '--ts-font-sans', '--ts-font-mono']
 const durations = ['--ts-duration-fast', '--ts-duration-base', '--ts-duration-slow']

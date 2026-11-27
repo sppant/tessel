@@ -25,7 +25,7 @@ Themes are selected with a `data-theme` attribute: `light` is the default, `dark
 
 ## Typography
 
-Headings use **Fraunces** (`--ts-font-display`), interface text uses **Figtree** (`--ts-font-sans`). The library CSS only declares font stacks with fallbacks; apps load the fonts themselves, for example with `@fontsource-variable/fraunces` and `@fontsource-variable/figtree`.
+Headings (`--ts-font-display`) and interface text (`--ts-font-sans`) both use **Inter**; headings are set heavier and tighter through the `.font-display` class. The library CSS only declares font stacks with fallbacks; apps load the fonts themselves, for example with `@fontsource-variable/inter`.
 
 <Story of={TokenStories.TypeTokens} inline />
 

@@ -1,5 +1,4 @@
-import '@fontsource-variable/fraunces'
-import '@fontsource-variable/figtree'
+import '@fontsource-variable/inter'
 import '../src/styles/index.css'
 import type { Decorator, Preview } from '@storybook/vue3-vite'
 
@@ -27,7 +26,7 @@ const preview: Preview = {
       },
     },
   },
-  initialGlobals: { theme: 'light' },
+  initialGlobals: { theme: 'dark' },
   decorators: [withTheme],
   parameters: {
     layout: 'padded',

@@ -125,7 +125,7 @@ Unit tests: `*.test.ts` next to the component. End-to-end: `e2e/*.spec.ts`.
 | ID | Criterion |
 | --- | --- |
 | AC-TST-01 | `TsToaster` renders a persistent live region (`role="region"` labelled "Notifications" containing an `aria-live="polite"` area) even when empty. |
-| AC-TST-02 | `toast({title, description, variant})` adds an item; `error` variant uses `role="alert"`, others `role="status"`. |
+| AC-TST-02 | `toast({title, description, variant})` adds an item; `danger` variant uses `role="alert"`, others `role="status"`. |
 | AC-TST-03 | A toast auto-dismisses after `duration` ms (default 5000); `duration: 0` keeps it until dismissed. Timer pauses while hovered or focused within. |
 | AC-TST-04 | Each toast has a dismiss button with an accessible name; clicking it removes the toast and `dismiss(id)` does too. |
 | AC-TST-05 | Showing a toast does not move keyboard focus. |

@@ -69,7 +69,9 @@ function trigger(): Element | null {
 function setDescribedBy(on: boolean): void {
   const el = trigger()
   if (!el) return
-  const tokens = (el.getAttribute('aria-describedby') ?? '').split(/\s+/).filter((t) => t && t !== tooltipId)
+  const tokens = (el.getAttribute('aria-describedby') ?? '')
+    .split(/\s+/)
+    .filter((t) => t && t !== tooltipId)
   if (on) tokens.push(tooltipId)
   if (tokens.length) el.setAttribute('aria-describedby', tokens.join(' '))
   else el.removeAttribute('aria-describedby')
@@ -104,6 +106,7 @@ const positionClass = computed(
 </script>
 
 <template>
+  <!-- eslint-disable-next-line vuejs-accessibility/no-static-element-interactions -- Hover/focus listeners only track visibility; the wrapper itself exposes no action. -->
   <span
     ref="wrapper"
     class="relative inline-flex font-sans"

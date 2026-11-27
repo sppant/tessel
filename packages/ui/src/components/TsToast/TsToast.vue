@@ -106,6 +106,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
+  <!-- eslint-disable-next-line vuejs-accessibility/no-static-element-interactions -- Hover/focus listeners only pause the auto-dismiss timer; the dismiss button is the interactive control. -->
   <div
     :role="role"
     :data-variant="variant"
@@ -128,7 +129,15 @@ onBeforeUnmount(() => {
       class="-m-1 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-fg-muted hover:bg-subtle hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
       @click="emit('dismiss')"
     >
-      <svg aria-hidden="true" viewBox="0 0 16 16" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 16 16"
+        class="h-4 w-4"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.75"
+        stroke-linecap="round"
+      >
         <path d="M3 3l10 10M13 3L3 13" />
       </svg>
     </button>

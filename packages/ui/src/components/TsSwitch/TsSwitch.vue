@@ -111,6 +111,7 @@ defineExpose({ focus })
           :class="modelValue ? 'translate-x-5' : 'translate-x-0.5'"
         />
       </button>
+      <!-- eslint-disable-next-line vuejs-accessibility/click-events-have-key-events, vuejs-accessibility/no-static-element-interactions -- Clicking the label text is a pointer convenience; keyboard users operate the focusable role="switch" button, which handles Enter and Space. -->
       <span
         v-if="label"
         :id="labelId"

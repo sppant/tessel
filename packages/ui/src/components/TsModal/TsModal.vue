@@ -73,7 +73,8 @@ watch(
   visible,
   async (isOpen) => {
     if (isOpen) {
-      previouslyFocused = document.activeElement instanceof HTMLElement ? document.activeElement : null
+      previouslyFocused =
+        document.activeElement instanceof HTMLElement ? document.activeElement : null
       scroll.lock()
       await nextTick()
       if (panel.value) focusFirst(panel.value)
@@ -117,6 +118,7 @@ function onOverlayClick(event: MouseEvent): void {
       enter-from-class="opacity-0"
       leave-to-class="opacity-0"
     >
+      <!-- eslint-disable-next-line vuejs-accessibility/no-static-element-interactions -- Scrim click is a pointer shortcut; keyboard users close with Escape or the Close button, and the real dialog is the role="dialog" child. -->
       <div
         v-if="visible"
         class="ts-modal fixed inset-0 z-50 flex items-center justify-center bg-overlay p-4 font-sans"
@@ -149,7 +151,15 @@ function onOverlayClick(event: MouseEvent): void {
             class="absolute right-3 top-3 inline-flex h-8 w-8 items-center justify-center rounded-md text-fg-muted hover:bg-subtle hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
             @click="requestClose"
           >
-            <svg aria-hidden="true" viewBox="0 0 16 16" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 16 16"
+              class="h-4 w-4"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+            >
               <path d="M3 3l10 10M13 3L3 13" />
             </svg>
           </button>

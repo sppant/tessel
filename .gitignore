@@ -1,0 +1,12 @@
+node_modules
+dist
+storybook-static
+.nuxt
+.output
+.DS_Store
+*.log
+coverage
+test-results
+playwright-report
+.worktrees
+*.tsbuildinfo

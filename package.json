@@ -1,0 +1,25 @@
+{
+  "name": "tessel-monorepo",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Tessel: an accessible Vue 3 component library with Storybook and a Nuxt 3 demo.",
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "pnpm@12.9.1",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "build:ui": "pnpm --filter @tessel/ui build",
+    "test": "pnpm --filter @tessel/ui test",
+    "typecheck": "pnpm -r typecheck",
+    "storybook": "pnpm --filter @tessel/ui storybook",
+    "build:storybook": "pnpm --filter @tessel/ui build-storybook"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.65.1",
+    "prettier": "3.10.1",
+    "typescript": "5.9.3"
+  }
+}

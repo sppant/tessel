@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, useSlots } from 'vue'
+import { computed } from 'vue'
 
 /** Props for TsCard. */
 export interface TsCardProps {
@@ -14,8 +14,6 @@ const props = withDefaults(defineProps<TsCardProps>(), {
   variant: 'elevated',
 })
 
-const slots = useSlots()
-
 const classes = computed(() => [
   'bg-surface-raised text-fg rounded-lg font-sans',
   props.variant === 'elevated' ? 'shadow-md' : 'border border-border',
@@ -24,13 +22,13 @@ const classes = computed(() => [
 
 <template>
   <component :is="as" :class="classes" :data-variant="variant">
-    <div v-if="slots.header" class="px-5 py-4 border-b border-border font-display text-lg">
+    <div v-if="$slots.header" class="px-5 py-4 border-b border-border font-display text-lg">
       <slot name="header" />
     </div>
     <div class="px-5 py-4">
       <slot />
     </div>
-    <div v-if="slots.footer" class="px-5 py-4 border-t border-border">
+    <div v-if="$slots.footer" class="px-5 py-4 border-t border-border">
       <slot name="footer" />
     </div>
   </component>

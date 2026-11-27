@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, nextTick, onBeforeUnmount, onMounted, ref, useId, useSlots, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, useId, watch } from 'vue'
 import { focusFirst, trapTab } from '../../composables/useFocusTrap'
 import { useScrollLock } from '../../composables/useScrollLock'
 
@@ -46,7 +46,6 @@ defineSlots<{
   footer?(): unknown
 }>()
 
-const slots = useSlots()
 const uid = useId()
 const titleId = `${uid}-title`
 const descId = `${uid}-desc`
@@ -139,10 +138,10 @@ function onOverlayClick(event: MouseEvent): void {
             <h2 :id="titleId" class="font-display text-xl text-fg">{{ title }}</h2>
             <p v-if="description" :id="descId" class="text-sm text-fg-muted">{{ description }}</p>
           </header>
-          <div v-if="slots.default" class="text-base text-fg">
+          <div v-if="$slots.default" class="text-base text-fg">
             <slot />
           </div>
-          <footer v-if="slots.footer" class="flex flex-wrap items-center justify-end gap-2">
+          <footer v-if="$slots.footer" class="flex flex-wrap items-center justify-end gap-2">
             <slot name="footer" />
           </footer>
           <button

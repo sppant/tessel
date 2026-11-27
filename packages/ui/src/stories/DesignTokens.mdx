@@ -1,0 +1,34 @@
+import { Meta, Story } from '@storybook/addon-docs/blocks'
+import * as TokenStories from './DesignTokens.stories'
+
+<Meta of={TokenStories} />
+
+# Design tokens
+
+Every visual decision in Tessel is a CSS custom property prefixed `--ts-`, defined in `src/styles/tokens.css`. The Tailwind preset maps those variables to utility classes, and components are styled only with those utilities. The blocks below read the real variables from the page at runtime, so switching **Theme** in the toolbar updates every swatch and value.
+
+Colour tokens hold space-separated RGB channels (for example `250 247 242`) so they can be used with opacity: `rgb(var(--ts-color-bg) / 0.5)`.
+
+## Colour
+
+Themes are selected with a `data-theme` attribute: `light` is the default, `dark` overrides every colour token.
+
+<Story of={TokenStories.ColorTokens} inline />
+
+## Spacing
+
+<Story of={TokenStories.SpacingTokens} inline />
+
+## Radius and shadow
+
+<Story of={TokenStories.RadiusAndShadow} inline />
+
+## Typography
+
+Headings use **Fraunces** (`--ts-font-display`), interface text uses **Figtree** (`--ts-font-sans`). The library CSS only declares font stacks with fallbacks; apps load the fonts themselves, for example with `@fontsource-variable/fraunces` and `@fontsource-variable/figtree`.
+
+<Story of={TokenStories.TypeTokens} inline />
+
+## Motion
+
+<Story of={TokenStories.MotionTokens} inline />

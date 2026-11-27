@@ -1,0 +1,39 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Introduction" />
+
+# Tessel
+
+Tessel is an accessible component library for Vue 3. It ships a set of components, a set of design tokens and light and dark themes. Each component has unit tests that include an automated accessibility check with axe-core, and a story in this Storybook.
+
+## Components
+
+TsButton, TsInput, TsTextarea, TsSelect, TsCheckbox, TsSwitch, TsModal, TsTabs, TsTooltip, TsDropdownMenu, TsToast (with `useToast` and `TsToaster`), TsTable, TsPagination, TsBadge and TsCard. Every component has a page under **Components** with a live example, its variants and states, a dark-mode story and a generated props table.
+
+## Identity
+
+Warm paper and deep ink-green. Surfaces are warm off-whites, text is a near-black warm ink, the primary colour is a deep green and a saffron accent is used sparingly. Shadows are soft, layered and warm-tinted; corners have medium-soft, tile-like radii. Headings are set in Fraunces, interface text in Figtree, both self-hosted through `@fontsource-variable/*`.
+
+Motion is short (120 to 200 ms), eased out so elements settle into place, and it is switched off when the user prefers reduced motion: the duration tokens collapse to `0.01ms`.
+
+## Accessibility approach
+
+- Native elements first: `button`, `input`, `select`, `table`, `nav`. ARIA is added only where HTML has no equivalent (the dialog, tabs, menu and switch roles, live regions).
+- Form controls associate their label, hint and error message with the control through ids generated with Vue's `useId()`, so they match between server and client.
+- Interactive elements share one visible focus-ring recipe built from the `focus` colour token.
+- Keyboard behaviour is specified per component (arrow keys in tabs and menus, Escape to dismiss, focus trap and focus return in the modal) and covered by tests.
+- Each component is tested with axe-core in its default and documented states. This Storybook runs the a11y addon with `test: 'error'`, so a violation in a story's a11y panel is reported as a failure.
+- jsdom cannot compute colour contrast, so contrast is covered separately: a token test checks the semantic colour pairs against WCAG AA, and browser tests run axe on real pages.
+
+## Theming
+
+Set `data-theme="light"` or `data-theme="dark"` on `<html>` (or on any ancestor to theme a region). The `useTheme` composable reads and sets it and is safe to import during server rendering. In this Storybook use the **Theme** toolbar menu. See **Foundations / Design Tokens** for the full list of tokens.
+
+## Using it
+
+Install `@tessel/ui` and `vue`, import the stylesheet once (`@tessel/ui/style.css`), load the two fonts, and import components by name:
+
+```ts
+import '@tessel/ui/style.css'
+import { TsButton, TsCard } from '@tessel/ui'
+```

@@ -3,5 +3,6 @@ packages:
   - apps/*
 minimumReleaseAgeExclude:
   - postcss@8.5.34
+  - eslint-config-prettier@10.1.9
 allowBuilds:
   esbuild: true

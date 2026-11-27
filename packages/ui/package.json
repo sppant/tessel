@@ -29,6 +29,7 @@
   },
   "scripts": {
     "build": "vite build",
+    "check:dist": "node scripts/check-dist.mjs",
     "typecheck": "vue-tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
@@ -44,6 +45,7 @@
     "@storybook/addon-a11y": "10.6.9",
     "@storybook/addon-docs": "10.6.9",
     "@storybook/vue3-vite": "10.6.9",
+    "@types/node": "22.20.7",
     "@vitejs/plugin-vue": "6.0.11",
     "@vue/test-utils": "2.6.0",
     "autoprefixer": "10.7.0",

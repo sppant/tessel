@@ -1,0 +1,182 @@
+/*
+ * Tessel design tokens.
+ * Colour tokens are space-separated RGB channels so Tailwind can apply opacity.
+ * Light is the default; `[data-theme="dark"]` on any ancestor switches every token.
+ */
+
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+
+  /* Surface */
+  --ts-color-bg: 250 247 242;
+  --ts-color-surface: 255 253 249;
+  --ts-color-surface-raised: 255 255 255;
+  --ts-color-subtle: 241 236 227;
+  --ts-color-overlay: 28 25 21;
+
+  /* Lines */
+  --ts-color-border: 224 217 205;
+  --ts-color-border-strong: 130 120 104;
+
+  /* Text */
+  --ts-color-fg: 30 27 23;
+  --ts-color-fg-muted: 94 87 76;
+  --ts-color-fg-inverse: 250 247 242;
+
+  /* Brand */
+  --ts-color-primary: 29 77 58;
+  --ts-color-primary-hover: 21 60 45;
+  --ts-color-primary-fg: 250 247 242;
+  --ts-color-primary-subtle: 226 238 230;
+  --ts-color-accent: 232 168 36;
+  --ts-color-accent-fg: 38 28 8;
+  --ts-color-accent-subtle: 252 240 207;
+
+  /* Status */
+  --ts-color-danger: 178 38 38;
+  --ts-color-danger-hover: 145 28 28;
+  --ts-color-danger-fg: 255 255 255;
+  --ts-color-danger-subtle: 252 232 228;
+  --ts-color-success: 28 112 66;
+  --ts-color-success-fg: 255 255 255;
+  --ts-color-success-subtle: 224 242 230;
+  --ts-color-warning: 138 78 6;
+  --ts-color-warning-fg: 255 255 255;
+  --ts-color-warning-subtle: 253 240 214;
+  --ts-color-info: 30 90 150;
+  --ts-color-info-fg: 255 255 255;
+  --ts-color-info-subtle: 226 238 250;
+
+  /* Focus */
+  --ts-color-focus: 36 98 170;
+
+  /* Shadow (warm-tinted, layered) */
+  --ts-shadow-sm: 0 1px 2px rgb(60 40 10 / 0.08), 0 1px 1px rgb(60 40 10 / 0.04);
+  --ts-shadow-md: 0 2px 4px rgb(60 40 10 / 0.06), 0 6px 14px rgb(60 40 10 / 0.08);
+  --ts-shadow-lg: 0 4px 8px rgb(60 40 10 / 0.06), 0 16px 32px rgb(60 40 10 / 0.12);
+  --ts-shadow-focus: 0 0 0 2px rgb(var(--ts-color-bg)), 0 0 0 4px rgb(var(--ts-color-focus));
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --ts-color-bg: 22 20 17;
+  --ts-color-surface: 31 28 24;
+  --ts-color-surface-raised: 40 36 31;
+  --ts-color-subtle: 45 41 35;
+  --ts-color-overlay: 0 0 0;
+
+  --ts-color-border: 62 57 49;
+  --ts-color-border-strong: 134 125 110;
+
+  --ts-color-fg: 243 238 229;
+  --ts-color-fg-muted: 176 168 154;
+  --ts-color-fg-inverse: 22 20 17;
+
+  --ts-color-primary: 120 190 150;
+  --ts-color-primary-hover: 146 208 172;
+  --ts-color-primary-fg: 14 33 24;
+  --ts-color-primary-subtle: 30 52 41;
+  --ts-color-accent: 240 184 64;
+  --ts-color-accent-fg: 38 28 8;
+  --ts-color-accent-subtle: 70 54 18;
+
+  --ts-color-danger: 244 130 120;
+  --ts-color-danger-hover: 250 156 146;
+  --ts-color-danger-fg: 40 8 6;
+  --ts-color-danger-subtle: 70 26 24;
+  --ts-color-success: 110 200 140;
+  --ts-color-success-fg: 8 32 18;
+  --ts-color-success-subtle: 28 58 40;
+  --ts-color-warning: 236 176 70;
+  --ts-color-warning-fg: 40 26 4;
+  --ts-color-warning-subtle: 66 50 18;
+  --ts-color-info: 130 182 238;
+  --ts-color-info-fg: 8 24 48;
+  --ts-color-info-subtle: 30 48 72;
+
+  --ts-color-focus: 150 190 250;
+
+  --ts-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4), 0 1px 1px rgb(0 0 0 / 0.25);
+  --ts-shadow-md: 0 2px 4px rgb(0 0 0 / 0.3), 0 6px 14px rgb(0 0 0 / 0.35);
+  --ts-shadow-lg: 0 4px 8px rgb(0 0 0 / 0.3), 0 16px 32px rgb(0 0 0 / 0.45);
+  /* Re-declared per theme: var() in custom properties resolves where it is defined. */
+  --ts-shadow-focus: 0 0 0 2px rgb(var(--ts-color-bg)), 0 0 0 4px rgb(var(--ts-color-focus));
+}
+
+/* Theme-independent tokens */
+:root {
+  --ts-space-0: 0;
+  --ts-space-1: 0.25rem;
+  --ts-space-2: 0.5rem;
+  --ts-space-3: 0.75rem;
+  --ts-space-4: 1rem;
+  --ts-space-5: 1.25rem;
+  --ts-space-6: 1.5rem;
+  --ts-space-8: 2rem;
+  --ts-space-10: 2.5rem;
+  --ts-space-12: 3rem;
+  --ts-space-16: 4rem;
+
+  --ts-radius-sm: 0.375rem;
+  --ts-radius-md: 0.625rem;
+  --ts-radius-lg: 0.875rem;
+  --ts-radius-xl: 1.25rem;
+  --ts-radius-full: 9999px;
+
+  --ts-font-sans:
+    'Figtree Variable', Figtree, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, sans-serif;
+  --ts-font-display:
+    'Fraunces Variable', Fraunces, ui-serif, Georgia, Cambria, 'Times New Roman', serif;
+  --ts-font-mono:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+
+  --ts-text-xs: 0.75rem;
+  --ts-text-sm: 0.875rem;
+  --ts-text-base: 1rem;
+  --ts-text-lg: 1.125rem;
+  --ts-text-xl: 1.25rem;
+  --ts-text-2xl: 1.5rem;
+  --ts-text-3xl: 1.875rem;
+  --ts-leading-xs: 1rem;
+  --ts-leading-sm: 1.25rem;
+  --ts-leading-base: 1.5rem;
+  --ts-leading-lg: 1.75rem;
+  --ts-leading-xl: 1.75rem;
+  --ts-leading-2xl: 2rem;
+  --ts-leading-3xl: 2.25rem;
+
+  --ts-duration-fast: 120ms;
+  --ts-duration-base: 160ms;
+  --ts-duration-slow: 200ms;
+  --ts-ease-standard: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root,
+  [data-theme='light'],
+  [data-theme='dark'] {
+    --ts-duration-fast: 0.01ms;
+    --ts-duration-base: 0.01ms;
+    --ts-duration-slow: 0.01ms;
+  }
+}
+
+/* Minimal base: only html/body via tokens. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: rgb(var(--ts-color-bg));
+  color: rgb(var(--ts-color-fg));
+  font-family: var(--ts-font-sans);
+  font-size: var(--ts-text-base);
+  line-height: var(--ts-leading-base);
+  -webkit-font-smoothing: antialiased;
+}

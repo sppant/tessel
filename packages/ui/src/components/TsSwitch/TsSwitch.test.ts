@@ -1,7 +1,10 @@
-import { mount } from '@vue/test-utils'
-import { describe, expect, it } from 'vitest'
+import { enableAutoUnmount, mount } from '@vue/test-utils'
+import { afterEach, describe, expect, it } from 'vitest'
 import { expectNoA11yViolations } from '../../test/axe'
 import TsSwitch from './TsSwitch.vue'
+
+// Generated ids repeat across separate mounts, so unmount after each test.
+enableAutoUnmount(afterEach)
 
 const render = (props: Record<string, unknown> = {}) =>
   mount(TsSwitch, { props: { label: 'Notifications', ...props }, attachTo: document.body })

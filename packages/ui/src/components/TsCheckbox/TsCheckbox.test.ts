@@ -1,7 +1,10 @@
-import { mount } from '@vue/test-utils'
-import { describe, expect, it } from 'vitest'
+import { enableAutoUnmount, mount } from '@vue/test-utils'
+import { afterEach, describe, expect, it } from 'vitest'
 import { expectNoA11yViolations } from '../../test/axe'
 import TsCheckbox from './TsCheckbox.vue'
+
+// Generated ids repeat across separate mounts, so unmount after each test.
+enableAutoUnmount(afterEach)
 
 const render = (props: Record<string, unknown> = {}, slots: Record<string, string> = {}) =>
   mount(TsCheckbox, { props: { label: 'Accept terms', ...props }, slots, attachTo: document.body })
@@ -17,7 +20,8 @@ describe('TsCheckbox', () => {
 
   it('AC-CHK-01 clicking the label toggles the checkbox', async () => {
     const w = render()
-    await w.find('label').trigger('click')
+    w.find('label').element.click() // native activation behaviour, not a synthetic VTU event
+    await w.vm.$nextTick()
     // The control is controlled: the label click reaches the input and is emitted; the DOM state follows modelValue.
     expect(w.emitted('update:modelValue')?.[0]).toEqual([true])
   })

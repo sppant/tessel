@@ -1,7 +1,10 @@
-import { mount } from '@vue/test-utils'
-import { describe, expect, it } from 'vitest'
+import { enableAutoUnmount, mount } from '@vue/test-utils'
+import { afterEach, describe, expect, it } from 'vitest'
 import { expectNoA11yViolations } from '../../test/axe'
 import TsButton from './TsButton.vue'
+
+// Generated ids repeat across separate mounts, so unmount after each test.
+enableAutoUnmount(afterEach)
 
 const render = (props = {}, slots: Record<string, string> = { default: 'Save' }) =>
   mount(TsButton, { props, slots, attachTo: document.body })

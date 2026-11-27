@@ -21,16 +21,18 @@ jobs:
         run: pnpm lint
       - name: Format check
         run: pnpm format:check
-      - name: Typecheck
-        run: pnpm typecheck
-      - name: Unit tests
-        run: pnpm test
       - name: Build library
         run: |
           pnpm build:ui
           pnpm --filter @tessel/ui check:dist
+      - name: Typecheck
+        run: pnpm typecheck
+      - name: Unit tests
+        run: pnpm test
       - name: Build Storybook
         run: pnpm build:storybook
+      - name: Build Nuxt demo
+        run: pnpm --filter @tessel/demo build
       - name: Install Playwright browsers
         run: pnpm exec playwright install --with-deps chromium
       - name: End-to-end tests

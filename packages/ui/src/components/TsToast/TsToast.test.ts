@@ -16,7 +16,9 @@ describe('TsToast', () => {
   })
 
   it('AC-TST-02 danger renders role=alert', () => {
-    expect(mount(TsToast, { props: { title: 'x', variant: 'danger' } }).attributes('role')).toBe('alert')
+    expect(mount(TsToast, { props: { title: 'x', variant: 'danger' } }).attributes('role')).toBe(
+      'alert',
+    )
   })
 
   it('AC-TST-03 emits dismiss after duration, never when duration is 0', async () => {
@@ -43,7 +45,10 @@ describe('TsToast', () => {
   it('AC-A11Y-01 has no axe violations per variant', async () => {
     vi.useRealTimers()
     for (const variant of ['neutral', 'success', 'warning', 'danger', 'info'] as const) {
-      const w = mount(TsToast, { attachTo: document.body, props: { title: 'T', description: 'D', variant, duration: 0 } })
+      const w = mount(TsToast, {
+        attachTo: document.body,
+        props: { title: 'T', description: 'D', variant, duration: 0 },
+      })
       await nextTick()
       await expectNoA11yViolations(w.element)
       w.unmount()

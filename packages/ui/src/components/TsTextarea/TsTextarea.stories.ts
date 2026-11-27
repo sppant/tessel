@@ -31,7 +31,8 @@ export const TypingInteraction: Story = {
       const value = ref('')
       return { args, value }
     },
-    template: '<div><TsTextarea v-bind="args" v-model="value" /><p data-testid="echo">{{ value }}</p></div>',
+    template:
+      '<div><TsTextarea v-bind="args" v-model="value" /><p data-testid="echo">{{ value }}</p></div>',
   }),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)

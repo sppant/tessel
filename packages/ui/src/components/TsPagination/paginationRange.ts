@@ -7,7 +7,11 @@ export type PaginationItem = number | 'ellipsis-start' | 'ellipsis-end'
  * a gap of exactly one page is shown as that page (so an ellipsis never hides a single page).
  * With many pages the result always has `2 * siblingCount + 5` slots, which keeps the control from shifting while paging.
  */
-export function getPaginationRange(page: number, pageCount: number, siblingCount = 1): PaginationItem[] {
+export function getPaginationRange(
+  page: number,
+  pageCount: number,
+  siblingCount = 1,
+): PaginationItem[] {
   const total = Math.max(0, Math.floor(pageCount))
   const sibs = Math.max(0, Math.floor(siblingCount))
   if (total === 0) return []

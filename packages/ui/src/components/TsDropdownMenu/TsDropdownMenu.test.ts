@@ -17,7 +17,11 @@ afterEach(() => {
 })
 
 function mountMenu(slots: Record<string, string> = {}) {
-  wrapper = mount(TsDropdownMenu, { attachTo: document.body, props: { label: 'Actions', items }, slots })
+  wrapper = mount(TsDropdownMenu, {
+    attachTo: document.body,
+    props: { label: 'Actions', items },
+    slots,
+  })
   return wrapper
 }
 const trigger = () => document.querySelector<HTMLButtonElement>('[aria-haspopup="menu"]')!
@@ -44,19 +48,27 @@ describe('TsDropdownMenu', () => {
     mountMenu()
     trigger().click()
     await flushPromises()
-    expect(menuItems().map((i) => i.textContent?.trim())).toEqual(['Edit', 'Duplicate', 'Share', 'Delete'])
+    expect(menuItems().map((i) => i.textContent?.trim())).toEqual([
+      'Edit',
+      'Duplicate',
+      'Share',
+      'Delete',
+    ])
     expect(menuItems()[1]!.getAttribute('aria-disabled')).toBe('true')
     expect(menuItems()[0]!.hasAttribute('aria-disabled')).toBe(false)
     expect(menuItems()[3]!.className).toContain('text-danger')
     expect(menuItems()[0]!.className).not.toContain('text-danger')
   })
 
-  it.each(['Enter', ' ', 'ArrowDown'])('AC-MNU-03 %j on the trigger opens and focuses the first item', async (k) => {
-    mountMenu()
-    await key(trigger(), k)
-    expect(menuItems()).toHaveLength(4)
-    expect(document.activeElement).toBe(menuItems()[0])
-  })
+  it.each(['Enter', ' ', 'ArrowDown'])(
+    'AC-MNU-03 %j on the trigger opens and focuses the first item',
+    async (k) => {
+      mountMenu()
+      await key(trigger(), k)
+      expect(menuItems()).toHaveLength(4)
+      expect(document.activeElement).toBe(menuItems()[0])
+    },
+  )
 
   it('AC-MNU-03 ArrowUp on the trigger opens and focuses the last item', async () => {
     mountMenu()

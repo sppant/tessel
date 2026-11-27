@@ -26,12 +26,18 @@ export const NumericValues: Story = {
   args: {
     label: 'Seats',
     modelValue: 5,
-    options: [{ value: 1, label: '1 seat' }, { value: 5, label: '5 seats' }, { value: 10, label: '10 seats' }],
+    options: [
+      { value: 1, label: '1 seat' },
+      { value: 5, label: '5 seats' },
+      { value: 10, label: '10 seats' },
+    ],
   },
 }
 export const WithHint: Story = { args: { hint: 'You can change this later.' } }
 export const Required: Story = { args: { required: true, placeholder: 'Choose a plan' } }
-export const ErrorState: Story = { args: { error: 'Select a plan to continue.', placeholder: 'Choose a plan' } }
+export const ErrorState: Story = {
+  args: { error: 'Select a plan to continue.', placeholder: 'Choose a plan' },
+}
 export const Disabled: Story = { args: { disabled: true, modelValue: 'free' } }
 
 export const Dark: Story = {
@@ -46,7 +52,8 @@ export const SelectInteraction: Story = {
       const value = ref<string | number | null>(null)
       return { args, value }
     },
-    template: '<div><TsSelect v-bind="args" v-model="value" /><p data-testid="echo">{{ value }}</p></div>',
+    template:
+      '<div><TsSelect v-bind="args" v-model="value" /><p data-testid="echo">{{ value }}</p></div>',
   }),
   args: { placeholder: 'Choose a plan' },
   play: async ({ canvasElement }) => {

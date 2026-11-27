@@ -29,12 +29,11 @@ export const BodyOnly: Story = {
   render: (args) => ({
     components: { TsCard },
     setup: () => ({ args }),
-    template: '<TsCard v-bind="args" style="max-width: 24rem"><p>Just a body. No header or footer wrappers are rendered.</p></TsCard>',
+    template:
+      '<TsCard v-bind="args" style="max-width: 24rem"><p>Just a body. No header or footer wrappers are rendered.</p></TsCard>',
   }),
 }
 
 export const Dark: Story = {
-  decorators: [
-    () => ({ template: '<div data-theme="dark" class="p-6 bg-bg"><story /></div>' }),
-  ],
+  decorators: [() => ({ template: '<div data-theme="dark" class="p-6 bg-bg"><story /></div>' })],
 }

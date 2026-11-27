@@ -54,7 +54,9 @@ const formEl = ref<HTMLFormElement | null>(null)
 
 function validate(): boolean {
   errors.name = profile.name.trim() ? undefined : 'Enter your name.'
-  errors.email = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(profile.email) ? undefined : 'Enter a valid email address.'
+  errors.email = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(profile.email)
+    ? undefined
+    : 'Enter a valid email address.'
   errors.bio = profile.bio.length > 200 ? 'Keep your bio under 200 characters.' : undefined
   errors.role = profile.role ? undefined : 'Choose a role.'
   return !errors.name && !errors.email && !errors.bio && !errors.role
@@ -62,7 +64,11 @@ function validate(): boolean {
 
 async function onSubmit(): Promise<void> {
   if (validate()) {
-    toast({ title: 'Profile saved', description: 'Your changes have been saved.', variant: 'success' })
+    toast({
+      title: 'Profile saved',
+      description: 'Your changes have been saved.',
+      variant: 'success',
+    })
     return
   }
   // Move focus to the first control that the components marked invalid.
@@ -78,14 +84,56 @@ const members = ref<Member[]>([
   { id: 1, name: 'Ada Lovelace', email: 'ada@example.com', role: 'Engineer', status: 'Active' },
   { id: 2, name: 'Grace Hopper', email: 'grace@example.com', role: 'Manager', status: 'Active' },
   { id: 3, name: 'Alan Turing', email: 'alan@example.com', role: 'Engineer', status: 'Invited' },
-  { id: 4, name: 'Katherine Johnson', email: 'katherine@example.com', role: 'Designer', status: 'Active' },
-  { id: 5, name: 'Margaret Hamilton', email: 'margaret@example.com', role: 'Engineer', status: 'Suspended' },
-  { id: 6, name: 'Dorothy Vaughan', email: 'dorothy@example.com', role: 'Manager', status: 'Active' },
-  { id: 7, name: 'Edsger Dijkstra', email: 'edsger@example.com', role: 'Engineer', status: 'Invited' },
-  { id: 8, name: 'Barbara Liskov', email: 'barbara@example.com', role: 'Designer', status: 'Active' },
+  {
+    id: 4,
+    name: 'Katherine Johnson',
+    email: 'katherine@example.com',
+    role: 'Designer',
+    status: 'Active',
+  },
+  {
+    id: 5,
+    name: 'Margaret Hamilton',
+    email: 'margaret@example.com',
+    role: 'Engineer',
+    status: 'Suspended',
+  },
+  {
+    id: 6,
+    name: 'Dorothy Vaughan',
+    email: 'dorothy@example.com',
+    role: 'Manager',
+    status: 'Active',
+  },
+  {
+    id: 7,
+    name: 'Edsger Dijkstra',
+    email: 'edsger@example.com',
+    role: 'Engineer',
+    status: 'Invited',
+  },
+  {
+    id: 8,
+    name: 'Barbara Liskov',
+    email: 'barbara@example.com',
+    role: 'Designer',
+    status: 'Active',
+  },
   { id: 9, name: 'Donald Knuth', email: 'donald@example.com', role: 'Engineer', status: 'Active' },
-  { id: 10, name: 'Radia Perlman', email: 'radia@example.com', role: 'Manager', status: 'Suspended' },
-  { id: 11, name: 'Linus Torvalds', email: 'linus@example.com', role: 'Engineer', status: 'Active' },
+  {
+    id: 10,
+    name: 'Radia Perlman',
+    email: 'radia@example.com',
+    role: 'Manager',
+    status: 'Suspended',
+  },
+  {
+    id: 11,
+    name: 'Linus Torvalds',
+    email: 'linus@example.com',
+    role: 'Engineer',
+    status: 'Active',
+  },
   { id: 12, name: 'Hedy Lamarr', email: 'hedy@example.com', role: 'Designer', status: 'Invited' },
 ])
 const columns = [
@@ -108,7 +156,9 @@ const sortedMembers = computed<Member[]>(() => {
   return [...members.value].sort((a, b) => String(a[key]).localeCompare(String(b[key])) * factor)
 })
 const pageCount = computed(() => Math.max(1, Math.ceil(members.value.length / pageSize)))
-const pageRows = computed<Member[]>(() => sortedMembers.value.slice((page.value - 1) * pageSize, page.value * pageSize))
+const pageRows = computed<Member[]>(() =>
+  sortedMembers.value.slice((page.value - 1) * pageSize, page.value * pageSize),
+)
 
 function statusVariant(status: unknown): 'success' | 'info' | 'danger' {
   if (status === 'Active') return 'success'
@@ -141,7 +191,11 @@ function confirmRemove(): void {
   members.value = members.value.filter((m) => m.id !== target.id)
   if (page.value > pageCount.value) page.value = pageCount.value
   memberToRemove.value = null
-  toast({ title: 'Member removed', description: `${target.name} no longer has access.`, variant: 'success' })
+  toast({
+    title: 'Member removed',
+    description: `${target.name} no longer has access.`,
+    variant: 'success',
+  })
   // The Remove button that opened the dialog is gone; give focus a sensible place.
   void nextTick(() => setTimeout(() => teamHeading.value?.focus(), 0))
 }
@@ -160,7 +214,13 @@ function confirmRemove(): void {
           <TsCard as="section" variant="elevated">
             <template #header>Profile</template>
             <form ref="formEl" class="form-grid" novalidate @submit.prevent="onSubmit">
-              <TsInput v-model="profile.name" name="name" label="Full name" required :error="errors.name" />
+              <TsInput
+                v-model="profile.name"
+                name="name"
+                label="Full name"
+                required
+                :error="errors.name"
+              />
               <TsInput
                 v-model="profile.email"
                 name="email"
@@ -187,7 +247,11 @@ function confirmRemove(): void {
                 :rows="4"
                 :error="errors.bio"
               />
-              <TsCheckbox v-model="profile.newsletter" name="newsletter" label="Send me the monthly newsletter" />
+              <TsCheckbox
+                v-model="profile.newsletter"
+                name="newsletter"
+                label="Send me the monthly newsletter"
+              />
               <div class="form-actions">
                 <TsButton type="submit">Save changes</TsButton>
               </div>
@@ -200,7 +264,9 @@ function confirmRemove(): void {
         <div class="panel">
           <TsCard as="section" variant="outlined">
             <template #header>
-              <h2 id="team-heading" ref="teamHeading" class="panel-heading" tabindex="-1">Team members</h2>
+              <h2 id="team-heading" ref="teamHeading" class="panel-heading" tabindex="-1">
+                Team members
+              </h2>
             </template>
             <div class="stack">
               <TsTable
@@ -226,9 +292,7 @@ function confirmRemove(): void {
                 </template>
               </TsTable>
               <div class="table-footer">
-                <p class="muted">
-                  Showing {{ pageRows.length }} of {{ members.length }} members
-                </p>
+                <p class="muted">Showing {{ pageRows.length }} of {{ members.length }} members</p>
                 <TsPagination v-if="pageCount > 1" v-model:page="page" :page-count="pageCount" />
               </div>
             </div>
@@ -247,7 +311,10 @@ function confirmRemove(): void {
                 hint="A summary of activity, every Monday."
               />
               <TsSwitch v-model="notifications.product" label="Product updates" />
-              <TsCheckbox v-model="notifications.mentions" label="Email me when someone mentions me" />
+              <TsCheckbox
+                v-model="notifications.mentions"
+                label="Email me when someone mentions me"
+              />
             </div>
           </TsCard>
         </div>
@@ -257,7 +324,9 @@ function confirmRemove(): void {
     <TsModal
       v-model:open="confirmOpen"
       title="Remove team member"
-      :description="memberToRemove ? `${memberToRemove.name} will lose access to this workspace.` : undefined"
+      :description="
+        memberToRemove ? `${memberToRemove.name} will lose access to this workspace.` : undefined
+      "
     >
       <p class="muted">This cannot be undone from this demo.</p>
       <template #footer>

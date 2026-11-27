@@ -61,7 +61,11 @@ describe('TsTextarea', () => {
 
   it('AC-INP-05 forwards disabled, readonly, required, name, placeholder and type', () => {
     const w = render({
-      disabled: true, readonly: true, required: true, name: 'email', placeholder: 'you@x.io',
+      disabled: true,
+      readonly: true,
+      required: true,
+      name: 'email',
+      placeholder: 'you@x.io',
     })
     const input = w.find('textarea')
     expect(input.attributes('disabled')).toBeDefined()

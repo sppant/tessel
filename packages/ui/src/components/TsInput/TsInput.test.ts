@@ -67,7 +67,12 @@ describe('TsInput', () => {
 
   it('AC-INP-05 forwards disabled, readonly, required, name, placeholder and type', () => {
     const w = render({
-      disabled: true, readonly: true, required: true, name: 'email', placeholder: 'you@x.io', type: 'email',
+      disabled: true,
+      readonly: true,
+      required: true,
+      name: 'email',
+      placeholder: 'you@x.io',
+      type: 'email',
     })
     const input = w.find('input')
     expect(input.attributes('disabled')).toBeDefined()

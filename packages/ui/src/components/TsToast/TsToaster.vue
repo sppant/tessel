@@ -18,7 +18,11 @@ const { toasts, dismiss } = useToast()
 </script>
 
 <template>
-  <div role="region" :aria-label="label" class="pointer-events-none fixed bottom-4 right-4 z-50 w-full max-w-sm px-4 sm:px-0">
+  <div
+    role="region"
+    :aria-label="label"
+    class="pointer-events-none fixed bottom-4 right-4 z-50 w-full max-w-sm px-4 sm:px-0"
+  >
     <ol aria-live="polite" class="m-0 flex list-none flex-col gap-2 p-0">
       <li v-for="item in toasts" :key="item.id">
         <TsToast

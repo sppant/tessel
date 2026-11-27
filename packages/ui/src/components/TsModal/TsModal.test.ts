@@ -17,7 +17,10 @@ async function mountModal(props: Record<string, unknown> = {}, slots: Record<str
   const w = mount(TsModal, {
     attachTo: document.body,
     props: { title: 'Delete project', open: true, ...props },
-    slots: { default: '<button id="first">First</button><button id="last">Last</button>', ...slots },
+    slots: {
+      default: '<button id="first">First</button><button id="last">Last</button>',
+      ...slots,
+    },
   })
   wrapper = w
   await flushPromises()
@@ -26,7 +29,9 @@ async function mountModal(props: Record<string, unknown> = {}, slots: Record<str
 const dialog = () => document.querySelector<HTMLElement>('[role="dialog"]')
 const overlay = () => document.querySelector<HTMLElement>('[data-testid="ts-modal-overlay"]')!
 const key = (el: Element, k: string, init: KeyboardEventInit = {}) =>
-  el.dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true, cancelable: true, ...init }))
+  el.dispatchEvent(
+    new KeyboardEvent('keydown', { key: k, bubbles: true, cancelable: true, ...init }),
+  )
 
 describe('TsModal', () => {
   it('AC-MOD-01 renders a labelled, described dialog in body when open', async () => {
@@ -35,8 +40,12 @@ describe('TsModal', () => {
     expect(d.closest('[data-v-app]')).toBeNull() // teleported out of the app root
     expect(document.body.contains(d)).toBe(true)
     expect(d.getAttribute('aria-modal')).toBe('true')
-    expect(document.getElementById(d.getAttribute('aria-labelledby')!)?.textContent).toBe('Delete project')
-    expect(document.getElementById(d.getAttribute('aria-describedby')!)?.textContent).toBe('This cannot be undone')
+    expect(document.getElementById(d.getAttribute('aria-labelledby')!)?.textContent).toBe(
+      'Delete project',
+    )
+    expect(document.getElementById(d.getAttribute('aria-describedby')!)?.textContent).toBe(
+      'This cannot be undone',
+    )
   })
 
   it('AC-MOD-01 renders nothing when closed and omits aria-describedby without description', async () => {
@@ -171,7 +180,9 @@ describe('TsModal', () => {
     Object.defineProperty(globalThis, 'window', { value: undefined, configurable: true })
     let html = ''
     try {
-      const app = createSSRApp(defineComponent({ render: () => h(TsModal, { open: true, title: 'SSR' }, () => 'body') }))
+      const app = createSSRApp(
+        defineComponent({ render: () => h(TsModal, { open: true, title: 'SSR' }, () => 'body') }),
+      )
       html = await renderToString(app)
     } finally {
       Object.defineProperty(globalThis, 'document', { value: realDocument, configurable: true })
@@ -193,7 +204,12 @@ describe('TsModal', () => {
   it('AC-MOD-04 works with v-model:open in a parent', async () => {
     const open = ref(true)
     const Parent = defineComponent({
-      setup: () => () => h(TsModal, { open: open.value, 'onUpdate:open': (v: boolean) => (open.value = v), title: 'P' }),
+      setup: () => () =>
+        h(TsModal, {
+          open: open.value,
+          'onUpdate:open': (v: boolean) => (open.value = v),
+          title: 'P',
+        }),
     })
     const w = mount(Parent, { attachTo: document.body })
     wrapper = w as unknown as VueWrapper

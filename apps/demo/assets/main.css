@@ -93,7 +93,9 @@ h3 {
 .theme-toggle:focus-visible,
 .skip-link:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 2px rgb(var(--ts-color-bg)), 0 0 0 4px rgb(var(--ts-color-focus));
+  box-shadow:
+    0 0 0 2px rgb(var(--ts-color-bg)),
+    0 0 0 4px rgb(var(--ts-color-focus));
 }
 
 .app-main {
@@ -176,7 +178,9 @@ h3 {
 
 .row-action:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 2px rgb(var(--ts-color-bg)), 0 0 0 4px rgb(var(--ts-color-focus));
+  box-shadow:
+    0 0 0 2px rgb(var(--ts-color-bg)),
+    0 0 0 4px rgb(var(--ts-color-focus));
 }
 
 .modal-actions {

@@ -15,7 +15,10 @@ function useCssVars(names: readonly string[]) {
   onMounted(() => {
     read()
     observer = new MutationObserver(read)
-    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-theme'],
+    })
   })
   onBeforeUnmount(() => observer?.disconnect())
   return values
@@ -31,21 +34,36 @@ const colorGroups: { title: string; names: string[] }[] = [
   { title: 'Text', names: ['fg', 'fg-muted', 'fg-inverse'] },
   {
     title: 'Brand',
-    names: ['primary', 'primary-hover', 'primary-fg', 'primary-subtle', 'accent', 'accent-fg', 'accent-subtle'],
+    names: [
+      'primary',
+      'primary-hover',
+      'primary-fg',
+      'primary-subtle',
+      'accent',
+      'accent-fg',
+      'accent-subtle',
+    ],
   },
-  ...status.map((s) => ({ title: `Status: ${s}`, names: statusSuffixes(s).map((x) => `${s}${x}`) })),
+  ...status.map((s) => ({
+    title: `Status: ${s}`,
+    names: statusSuffixes(s).map((x) => `${s}${x}`),
+  })),
   { title: 'Focus', names: ['focus'] },
 ].map((g) => ({ ...g, names: g.names.map((n) => `--ts-color-${n}`) }))
 
-const spaces = ['0', '1', '2', '3', '4', '5', '6', '8', '10', '12', '16'].map((n) => `--ts-space-${n}`)
+const spaces = ['0', '1', '2', '3', '4', '5', '6', '8', '10', '12', '16'].map(
+  (n) => `--ts-space-${n}`,
+)
 const radii = ['sm', 'md', 'lg', 'xl', 'full'].map((n) => `--ts-radius-${n}`)
 const shadows = ['sm', 'md', 'lg', 'focus'].map((n) => `--ts-shadow-${n}`)
 const textSizes = ['xs', 'sm', 'base', 'lg', 'xl', '2xl', '3xl'].map((n) => `--ts-text-${n}`)
 const fonts = ['--ts-font-display', '--ts-font-sans', '--ts-font-mono']
 const durations = ['--ts-duration-fast', '--ts-duration-base', '--ts-duration-slow']
 
-const box = 'border: 1px solid rgb(var(--ts-color-border)); border-radius: var(--ts-radius-md); background: rgb(var(--ts-color-surface)); color: rgb(var(--ts-color-fg));'
-const mono = 'font-family: var(--ts-font-mono); font-size: var(--ts-text-xs); color: rgb(var(--ts-color-fg-muted));'
+const box =
+  'border: 1px solid rgb(var(--ts-color-border)); border-radius: var(--ts-radius-md); background: rgb(var(--ts-color-surface)); color: rgb(var(--ts-color-fg));'
+const mono =
+  'font-family: var(--ts-font-mono); font-size: var(--ts-text-xs); color: rgb(var(--ts-color-fg-muted));'
 
 const Colors = defineComponent({
   setup() {
@@ -170,8 +188,18 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const ColorTokens: Story = { render: () => ({ components: { Colors }, template: '<Colors />' }) }
-export const SpacingTokens: Story = { render: () => ({ components: { Spacing }, template: '<Spacing />' }) }
-export const RadiusAndShadow: Story = { render: () => ({ components: { RadiusShadow }, template: '<RadiusShadow />' }) }
-export const TypeTokens: Story = { render: () => ({ components: { Typography }, template: '<Typography />' }) }
-export const MotionTokens: Story = { render: () => ({ components: { Motion }, template: '<Motion />' }) }
+export const ColorTokens: Story = {
+  render: () => ({ components: { Colors }, template: '<Colors />' }),
+}
+export const SpacingTokens: Story = {
+  render: () => ({ components: { Spacing }, template: '<Spacing />' }),
+}
+export const RadiusAndShadow: Story = {
+  render: () => ({ components: { RadiusShadow }, template: '<RadiusShadow />' }),
+}
+export const TypeTokens: Story = {
+  render: () => ({ components: { Typography }, template: '<Typography />' }),
+}
+export const MotionTokens: Story = {
+  render: () => ({ components: { Motion }, template: '<Motion />' }),
+}

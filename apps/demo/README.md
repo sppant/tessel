@@ -60,7 +60,11 @@ import { TsButton, TsCard } from '@tessel/ui'
 **4. Theme.** Themes are selected by a `data-theme="light" | "dark"` attribute (light is the default when the attribute is absent). To avoid a flash of the wrong theme, keep the choice in a cookie and render the attribute on the server:
 
 ```ts
-const cookie = useCookie<'light' | 'dark'>('ts-theme', { default: () => 'light', sameSite: 'lax', maxAge: 60 * 60 * 24 * 365 })
+const cookie = useCookie<'light' | 'dark'>('ts-theme', {
+  default: () => 'light',
+  sameSite: 'lax',
+  maxAge: 60 * 60 * 24 * 365,
+})
 useHead({ htmlAttrs: { 'data-theme': computed(() => cookie.value) } })
 ```
 

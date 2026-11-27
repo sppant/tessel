@@ -16,7 +16,9 @@ type Story = StoryObj<typeof meta>
 export const Default: Story = {}
 export const WithHint: Story = { args: { hint: 'We will never share your email.' } }
 export const Required: Story = { args: { required: true } }
-export const ErrorState: Story = { args: { error: 'Enter a valid email address.', modelValue: 'nope' } }
+export const ErrorState: Story = {
+  args: { error: 'Enter a valid email address.', modelValue: 'nope' },
+}
 export const Disabled: Story = { args: { disabled: true, modelValue: 'locked@example.com' } }
 export const ReadOnly: Story = { args: { readonly: true, modelValue: 'read-only@example.com' } }
 
@@ -44,7 +46,8 @@ export const TypingInteraction: Story = {
       const value = ref('')
       return { args, value }
     },
-    template: '<div><TsInput v-bind="args" v-model="value" /><p data-testid="echo">{{ value }}</p></div>',
+    template:
+      '<div><TsInput v-bind="args" v-model="value" /><p data-testid="echo">{{ value }}</p></div>',
   }),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)

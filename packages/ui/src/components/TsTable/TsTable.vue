@@ -123,9 +123,14 @@ const focusRing =
     tabindex="0"
     :class="['w-full overflow-x-auto rounded-lg border border-border bg-surface', focusRing]"
   >
-    <table class="w-full border-collapse text-sm font-sans text-fg" :aria-busy="loading ? 'true' : undefined">
+    <table
+      class="w-full border-collapse text-sm font-sans text-fg"
+      :aria-busy="loading ? 'true' : undefined"
+    >
       <caption class="px-4 py-3 text-start font-display text-lg text-fg">
-        {{ caption }}
+        {{
+          caption
+        }}
       </caption>
       <thead class="bg-subtle">
         <tr>
@@ -134,12 +139,18 @@ const focusRing =
             :key="col.key"
             scope="col"
             :aria-sort="ariaSort(col)"
-            :class="['px-4 py-3 font-medium text-fg border-b border-border-strong whitespace-nowrap', alignClass(col)]"
+            :class="[
+              'px-4 py-3 font-medium text-fg border-b border-border-strong whitespace-nowrap',
+              alignClass(col),
+            ]"
           >
             <button
               v-if="col.sortable"
               type="button"
-              :class="['inline-flex items-center gap-1 rounded-sm font-medium text-fg hover:text-primary', focusRing]"
+              :class="[
+                'inline-flex items-center gap-1 rounded-sm font-medium text-fg hover:text-primary',
+                focusRing,
+              ]"
               @click="toggleSort(col)"
             >
               {{ col.label }}
@@ -171,12 +182,20 @@ const focusRing =
           </tr>
         </template>
         <tr v-else-if="displayRows.length === 0">
-          <td :colspan="columns.length" class="px-4 py-8 text-center text-fg-muted">{{ emptyText }}</td>
+          <td :colspan="columns.length" class="px-4 py-8 text-center text-fg-muted">
+            {{ emptyText }}
+          </td>
         </tr>
         <template v-else>
           <tr v-for="row in displayRows" :key="cellText(row[rowKey])" class="hover:bg-subtle">
-            <td v-for="col in columns" :key="col.key" :class="['px-4 py-3 border-b border-border', alignClass(col)]">
-              <slot :name="`cell-${col.key}`" :row="row" :value="row[col.key]">{{ cellText(row[col.key]) }}</slot>
+            <td
+              v-for="col in columns"
+              :key="col.key"
+              :class="['px-4 py-3 border-b border-border', alignClass(col)]"
+            >
+              <slot :name="`cell-${col.key}`" :row="row" :value="row[col.key]">{{
+                cellText(row[col.key])
+              }}</slot>
             </td>
           </tr>
         </template>

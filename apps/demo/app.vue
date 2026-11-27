@@ -10,7 +10,13 @@ const { theme, toggleTheme } = useAppTheme()
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="app-header">
       <span class="brand">Tessel</span>
-      <button type="button" class="theme-toggle" data-testid="theme-toggle" :aria-pressed="theme === 'dark'" @click="toggleTheme">
+      <button
+        type="button"
+        class="theme-toggle"
+        data-testid="theme-toggle"
+        :aria-pressed="theme === 'dark'"
+        @click="toggleTheme"
+      >
         Dark theme
       </button>
     </header>

@@ -79,7 +79,9 @@ describe('TsSwitch', () => {
     const w = render({ disabled: true })
     expect(w.find('button').attributes('disabled')).toBeDefined()
     await w.find('button').trigger('click')
-    w.find('button').element.dispatchEvent(new KeyboardEvent('keydown', { key: ' ', bubbles: true }))
+    w.find('button').element.dispatchEvent(
+      new KeyboardEvent('keydown', { key: ' ', bubbles: true }),
+    )
     await w.find('span[id$="-label"]').trigger('click')
     expect(w.emitted('update:modelValue')).toBeUndefined()
   })

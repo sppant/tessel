@@ -31,7 +31,9 @@ describe('TsButton', () => {
   })
 
   it('AC-BTN-02 reflects size as distinct classes', () => {
-    const classes = (['sm', 'md', 'lg'] as const).map((size) => render({ size }).classes().join(' '))
+    const classes = (['sm', 'md', 'lg'] as const).map((size) =>
+      render({ size }).classes().join(' '),
+    )
     expect(new Set(classes).size).toBe(3)
     expect(classes[1]).toContain('min-h-10')
     expect(classes[2]).toContain('min-h-11')
@@ -64,7 +66,10 @@ describe('TsButton', () => {
   })
 
   it('AC-BTN-05 renders default, leading and trailing slots', () => {
-    const w = render({}, { default: 'Label', leading: '<i id="l">L</i>', trailing: '<i id="t">T</i>' })
+    const w = render(
+      {},
+      { default: 'Label', leading: '<i id="l">L</i>', trailing: '<i id="t">T</i>' },
+    )
     expect(w.text()).toContain('Label')
     expect(w.find('#l').exists()).toBe(true)
     expect(w.find('#t').exists()).toBe(true)

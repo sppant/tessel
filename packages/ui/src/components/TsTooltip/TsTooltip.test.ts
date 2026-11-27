@@ -40,7 +40,8 @@ describe('TsTooltip', () => {
   it('AC-TIP-01 ids are unique across tooltips in one app', async () => {
     const Two = defineComponent({
       components: { TsTooltip },
-      template: '<div><TsTooltip text="a" :delay="0"><button>A</button></TsTooltip><TsTooltip text="b" :delay="0"><button>B</button></TsTooltip></div>',
+      template:
+        '<div><TsTooltip text="a" :delay="0"><button>A</button></TsTooltip><TsTooltip text="b" :delay="0"><button>B</button></TsTooltip></div>',
     })
     const w = mount(Two, { attachTo: document.body })
     for (const t of w.findAllComponents(TsTooltip)) await t.trigger('mouseenter')
@@ -95,12 +96,15 @@ describe('TsTooltip', () => {
     expect(document.activeElement).toBe(trigger)
   })
 
-  it.each(['top', 'bottom', 'left', 'right'] as const)('AC-TIP-04 reflects placement=%s as data-placement', async (placement) => {
-    const w = mountTip({ placement, delay: 0 })
-    await w.trigger('mouseenter')
-    await settle()
-    expect(tip(w).attributes('data-placement')).toBe(placement)
-  })
+  it.each(['top', 'bottom', 'left', 'right'] as const)(
+    'AC-TIP-04 reflects placement=%s as data-placement',
+    async (placement) => {
+      const w = mountTip({ placement, delay: 0 })
+      await w.trigger('mouseenter')
+      await settle()
+      expect(tip(w).attributes('data-placement')).toBe(placement)
+    },
+  )
 
   it('AC-TIP-04 defaults to top', async () => {
     const w = mountTip({ delay: 0 })

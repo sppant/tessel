@@ -49,9 +49,7 @@ export const StaticBackdrop: Story = {
 
 export const Dark: Story = {
   args: { open: true },
-  decorators: [
-    () => ({ template: '<div data-theme="dark" class="p-6 bg-bg"><story /></div>' }),
-  ],
+  decorators: [() => ({ template: '<div data-theme="dark" class="p-6 bg-bg"><story /></div>' })],
 }
 
 export const OpenAndEscape: Story = {

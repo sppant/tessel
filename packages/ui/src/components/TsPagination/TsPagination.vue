@@ -40,7 +40,13 @@ const active = 'bg-primary text-primary-fg border-primary'
   <nav aria-label="Pagination">
     <ul class="flex flex-wrap items-center gap-1 list-none m-0 p-0">
       <li>
-        <button type="button" :class="[base, idle]" :disabled="isFirst" aria-label="Previous page" @click="go(page - 1)">
+        <button
+          type="button"
+          :class="[base, idle]"
+          :disabled="isFirst"
+          aria-label="Previous page"
+          @click="go(page - 1)"
+        >
           <span aria-hidden="true">&lsaquo;</span>
         </button>
       </li>
@@ -56,12 +62,22 @@ const active = 'bg-primary text-primary-fg border-primary'
             {{ item }}
           </button>
         </li>
-        <li v-else aria-hidden="true" class="inline-flex items-center justify-center min-w-10 h-10 text-fg-muted">
+        <li
+          v-else
+          aria-hidden="true"
+          class="inline-flex items-center justify-center min-w-10 h-10 text-fg-muted"
+        >
           &hellip;
         </li>
       </template>
       <li>
-        <button type="button" :class="[base, idle]" :disabled="isLast" aria-label="Next page" @click="go(page + 1)">
+        <button
+          type="button"
+          :class="[base, idle]"
+          :disabled="isLast"
+          aria-label="Next page"
+          @click="go(page + 1)"
+        >
           <span aria-hidden="true">&rsaquo;</span>
         </button>
       </li>

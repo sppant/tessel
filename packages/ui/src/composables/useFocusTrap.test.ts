@@ -17,7 +17,9 @@ describe('useFocusTrap', () => {
   })
 
   it('lists tabbable elements and skips disabled/hidden ones', () => {
-    const box = setup('<button>a</button><button disabled>b</button><div hidden><a href="#">x</a></div><input />')
+    const box = setup(
+      '<button>a</button><button disabled>b</button><div hidden><a href="#">x</a></div><input />',
+    )
     expect(getFocusable(box).length).toBe(2)
   })
 

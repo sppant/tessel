@@ -14,7 +14,8 @@ const meta = {
   render: (args) => ({
     components: { TsTooltip },
     setup: () => ({ args, btn }),
-    template: '<TsTooltip v-bind="args"><button type="button" :class="btn">Save</button></TsTooltip>',
+    template:
+      '<TsTooltip v-bind="args"><button type="button" :class="btn">Save</button></TsTooltip>',
   }),
 } satisfies Meta<typeof TsTooltip>
 
@@ -27,7 +28,11 @@ export const Left: Story = { args: { placement: 'left' } }
 export const Right: Story = { args: { placement: 'right' } }
 
 export const Dark: Story = {
-  decorators: [() => ({ template: '<div data-theme="dark" class="p-16 bg-bg flex justify-center"><story /></div>' })],
+  decorators: [
+    () => ({
+      template: '<div data-theme="dark" class="p-16 bg-bg flex justify-center"><story /></div>',
+    }),
+  ],
 }
 
 export const ShowOnFocusAndEscape: Story = {

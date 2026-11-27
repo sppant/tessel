@@ -30,8 +30,12 @@ describe('TsCard', () => {
   })
 
   it('AC-CRD-03 maps variant to distinct classes', () => {
-    const elevated = mount(TsCard, { props: { variant: 'elevated' } }).classes().join(' ')
-    const outlined = mount(TsCard, { props: { variant: 'outlined' } }).classes().join(' ')
+    const elevated = mount(TsCard, { props: { variant: 'elevated' } })
+      .classes()
+      .join(' ')
+    const outlined = mount(TsCard, { props: { variant: 'outlined' } })
+      .classes()
+      .join(' ')
     expect(elevated).not.toBe(outlined)
     expect(elevated).toContain('shadow-md')
     expect(outlined).toContain('border-border')

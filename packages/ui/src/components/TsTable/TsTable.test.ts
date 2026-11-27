@@ -45,10 +45,14 @@ describe('TsTable', () => {
   })
 
   it('AC-TBL-02 reflects the sort prop in aria-sort', () => {
-    const asc = mount(TsTable, { props: { ...baseProps, sort: { key: 'age', direction: 'asc' as const } } })
+    const asc = mount(TsTable, {
+      props: { ...baseProps, sort: { key: 'age', direction: 'asc' as const } },
+    })
     expect(asc.findAll('thead th')[1]?.attributes('aria-sort')).toBe('ascending')
     expect(asc.findAll('thead th')[0]?.attributes('aria-sort')).toBe('none')
-    const desc = mount(TsTable, { props: { ...baseProps, sort: { key: 'age', direction: 'desc' as const } } })
+    const desc = mount(TsTable, {
+      props: { ...baseProps, sort: { key: 'age', direction: 'desc' as const } },
+    })
     expect(desc.findAll('thead th')[1]?.attributes('aria-sort')).toBe('descending')
   })
 
@@ -73,7 +77,11 @@ describe('TsTable', () => {
     await wrapper.findAll('thead th button')[0]?.trigger('click')
     expect(names(wrapper)).toEqual(['Charlie', 'Bob', 'alice'])
     await wrapper.findAll('thead th button')[1]?.trigger('click')
-    expect(wrapper.findAll('tbody tr').map((tr) => tr.findAll('td')[1]?.text())).toEqual(['9', '30', '100'])
+    expect(wrapper.findAll('tbody tr').map((tr) => tr.findAll('td')[1]?.text())).toEqual([
+      '9',
+      '30',
+      '100',
+    ])
   })
 
   it('AC-TBL-03 does not reorder rows with manualSort but still emits', async () => {

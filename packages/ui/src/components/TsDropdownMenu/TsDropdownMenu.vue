@@ -148,7 +148,8 @@ watch(open, (isOpen) => {
 })
 
 onBeforeUnmount(() => {
-  if (typeof document !== 'undefined') document.removeEventListener('mousedown', onDocumentMousedown)
+  if (typeof document !== 'undefined')
+    document.removeEventListener('mousedown', onDocumentMousedown)
 })
 </script>
 
@@ -167,7 +168,16 @@ onBeforeUnmount(() => {
       @keyup="onKeyup"
     >
       <slot name="trigger">{{ label }}</slot>
-      <svg aria-hidden="true" viewBox="0 0 16 16" class="h-4 w-4 text-fg-muted" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 16 16"
+        class="h-4 w-4 text-fg-muted"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.75"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
         <path d="M4 6l4 4 4-4" />
       </svg>
     </button>

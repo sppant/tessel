@@ -112,7 +112,14 @@ defineExpose({ focus })
           viewBox="0 0 20 20"
           class="pointer-events-none absolute inset-0 hidden h-5 w-5 text-primary-fg peer-checked:block peer-indeterminate:hidden"
         >
-          <path d="M5 10.5l3.5 3.5L15 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          <path
+            d="M5 10.5l3.5 3.5L15 7"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
         </svg>
         <svg
           aria-hidden="true"
@@ -120,7 +127,13 @@ defineExpose({ focus })
           viewBox="0 0 20 20"
           class="pointer-events-none absolute inset-0 hidden h-5 w-5 text-primary-fg peer-indeterminate:block"
         >
-          <path d="M5.5 10h9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          <path
+            d="M5.5 10h9"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          />
         </svg>
       </span>
       <label
@@ -133,6 +146,8 @@ defineExpose({ focus })
       </label>
     </div>
     <p v-if="hint" :id="hintId" class="ml-8 text-sm text-fg-muted">{{ hint }}</p>
-    <p v-if="error" :id="errorId" role="alert" class="ml-8 text-sm font-medium text-danger">{{ error }}</p>
+    <p v-if="error" :id="errorId" role="alert" class="ml-8 text-sm font-medium text-danger">
+      {{ error }}
+    </p>
   </div>
 </template>

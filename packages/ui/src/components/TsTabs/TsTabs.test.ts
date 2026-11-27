@@ -31,7 +31,9 @@ function mountTabs(props: Record<string, unknown> = {}) {
 }
 const tabEls = (w: VueWrapper) => w.findAll('[role="tab"]')
 const press = async (el: { element: Element }, k: string) => {
-  el.element.dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true, cancelable: true }))
+  el.element.dispatchEvent(
+    new KeyboardEvent('keydown', { key: k, bubbles: true, cancelable: true }),
+  )
   await nextTick()
 }
 
@@ -60,7 +62,12 @@ describe('TsTabs', () => {
       expect(t.attributes('tabindex')).toBe(sel ? '0' : '-1')
     })
     const panels = w.findAll('[role="tabpanel"]')
-    expect(panels.map((p) => p.attributes('hidden') === undefined)).toEqual([false, false, true, false])
+    expect(panels.map((p) => p.attributes('hidden') === undefined)).toEqual([
+      false,
+      false,
+      true,
+      false,
+    ])
   })
 
   it('AC-TAB-03 arrow keys move focus and selection, wrapping and skipping disabled', async () => {
@@ -100,7 +107,12 @@ describe('TsTabs', () => {
   it('AC-TAB-04 works with v-model in a parent', async () => {
     const value = ref('one')
     const Parent = defineComponent({
-      setup: () => () => h(TsTabs, { tabs, modelValue: value.value, 'onUpdate:modelValue': (v: string) => (value.value = v) }),
+      setup: () => () =>
+        h(TsTabs, {
+          tabs,
+          modelValue: value.value,
+          'onUpdate:modelValue': (v: string) => (value.value = v),
+        }),
     })
     const w = mount(Parent, { attachTo: document.body })
     await w.findAll('[role="tab"]')[2]!.trigger('click')

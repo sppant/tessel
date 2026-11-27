@@ -13,7 +13,9 @@ describe('TsBadge', () => {
 
   it('AC-BDG-01 maps each variant to a distinct class set', () => {
     const sets = variants.map((variant) =>
-      mount(TsBadge, { props: { variant }, slots: { default: variant } }).classes().join(' '),
+      mount(TsBadge, { props: { variant }, slots: { default: variant } })
+        .classes()
+        .join(' '),
     )
     expect(new Set(sets).size).toBe(variants.length)
   })
@@ -25,14 +27,21 @@ describe('TsBadge', () => {
 
   it('AC-BDG-02 renders text content for every variant, not colour alone', () => {
     for (const variant of variants) {
-      const wrapper = mount(TsBadge, { props: { variant }, slots: { default: `Status ${variant}` } })
+      const wrapper = mount(TsBadge, {
+        props: { variant },
+        slots: { default: `Status ${variant}` },
+      })
       expect(wrapper.text().length).toBeGreaterThan(0)
     }
   })
 
   it('AC-A11Y-01 has no axe violations in any variant', async () => {
     const wrapper = mount(
-      { components: { TsBadge }, template: '<p><TsBadge v-for="v in vs" :key="v" :variant="v">{{ v }}</TsBadge></p>', data: () => ({ vs: variants }) },
+      {
+        components: { TsBadge },
+        template: '<p><TsBadge v-for="v in vs" :key="v" :variant="v">{{ v }}</TsBadge></p>',
+        data: () => ({ vs: variants }),
+      },
       { attachTo: document.body },
     )
     await expectNoA11yViolations(wrapper.element)

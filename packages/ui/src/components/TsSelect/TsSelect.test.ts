@@ -54,7 +54,9 @@ describe('TsSelect', () => {
     const alert = w.find('[role="alert"]')
     expect(alert.text()).toBe('Choose a letter')
     expect(select.attributes('aria-invalid')).toBe('true')
-    expect(select.attributes('aria-describedby')).toBe(`${w.find('p').attributes('id')} ${alert.attributes('id')}`)
+    expect(select.attributes('aria-describedby')).toBe(
+      `${w.find('p').attributes('id')} ${alert.attributes('id')}`,
+    )
   })
 
   it('AC-SEL-04 placeholder renders a disabled hidden empty option selected while modelValue is null or empty', async () => {

@@ -50,10 +50,16 @@ export const KeyboardNavigation: Story = {
     const first = canvas.getByRole('tab', { name: 'Overview' })
     first.focus()
     await userEvent.keyboard('{ArrowRight}')
-    await expect(canvas.getByRole('tab', { name: 'Activity' })).toHaveAttribute('aria-selected', 'true')
+    await expect(canvas.getByRole('tab', { name: 'Activity' })).toHaveAttribute(
+      'aria-selected',
+      'true',
+    )
     await expect(canvas.getByRole('tab', { name: 'Activity' })).toHaveFocus()
     await userEvent.keyboard('{End}')
-    await expect(canvas.getByRole('tab', { name: 'Settings' })).toHaveAttribute('aria-selected', 'true')
+    await expect(canvas.getByRole('tab', { name: 'Settings' })).toHaveAttribute(
+      'aria-selected',
+      'true',
+    )
     await userEvent.keyboard('{ArrowRight}')
     await expect(canvas.getByRole('tab', { name: 'Overview' })).toHaveFocus()
     await expect(canvas.getByRole('tabpanel')).toHaveTextContent('A summary of the project.')

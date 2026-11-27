@@ -33,7 +33,10 @@ export const Interactive: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     await userEvent.click(canvas.getByRole('button', { name: 'Next page' }))
-    await expect(canvas.getByRole('button', { name: 'Page 2' })).toHaveAttribute('aria-current', 'page')
+    await expect(canvas.getByRole('button', { name: 'Page 2' })).toHaveAttribute(
+      'aria-current',
+      'page',
+    )
     await userEvent.click(canvas.getByRole('button', { name: 'Page 20' }))
     await expect(canvas.getByRole('button', { name: 'Next page' })).toBeDisabled()
   },
@@ -41,7 +44,5 @@ export const Interactive: Story = {
 
 export const Dark: Story = {
   args: { page: 10, pageCount: 40 },
-  decorators: [
-    () => ({ template: '<div data-theme="dark" class="p-6 bg-bg"><story /></div>' }),
-  ],
+  decorators: [() => ({ template: '<div data-theme="dark" class="p-6 bg-bg"><story /></div>' })],
 }

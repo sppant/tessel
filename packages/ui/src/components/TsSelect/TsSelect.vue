@@ -120,7 +120,12 @@ defineExpose({ focus })
         @change="onChange"
       >
         <option v-if="hasPlaceholder" value="" disabled hidden>{{ placeholder }}</option>
-        <option v-for="(option, i) in options" :key="i" :value="String(option.value)" :disabled="option.disabled">
+        <option
+          v-for="(option, i) in options"
+          :key="i"
+          :value="String(option.value)"
+          :disabled="option.disabled"
+        >
           {{ option.label }}
         </option>
       </select>
@@ -130,10 +135,19 @@ defineExpose({ focus })
         viewBox="0 0 20 20"
         class="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-fg-muted"
       >
-        <path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        <path
+          d="M5 7.5l5 5 5-5"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
       </svg>
     </div>
     <p v-if="hint" :id="hintId" class="text-sm text-fg-muted">{{ hint }}</p>
-    <p v-if="error" :id="errorId" role="alert" class="text-sm font-medium text-danger">{{ error }}</p>
+    <p v-if="error" :id="errorId" role="alert" class="text-sm font-medium text-danger">
+      {{ error }}
+    </p>
   </div>
 </template>

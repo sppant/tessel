@@ -76,7 +76,5 @@ export const Interactive: Story = {
 }
 
 export const Dark: Story = {
-  decorators: [
-    () => ({ template: '<div data-theme="dark" class="p-6 bg-bg"><story /></div>' }),
-  ],
+  decorators: [() => ({ template: '<div data-theme="dark" class="p-6 bg-bg"><story /></div>' })],
 }

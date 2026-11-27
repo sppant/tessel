@@ -81,7 +81,15 @@ describe('TsPagination', () => {
       expect(e.find('button, a, [tabindex]').exists()).toBe(false)
     }
     const names = wrapper.findAll('button').map((b) => b.attributes('aria-label'))
-    expect(names).toEqual(['Previous page', 'Page 1', 'Page 9', 'Page 10', 'Page 11', 'Page 20', 'Next page'])
+    expect(names).toEqual([
+      'Previous page',
+      'Page 1',
+      'Page 9',
+      'Page 10',
+      'Page 11',
+      'Page 20',
+      'Next page',
+    ])
   })
 
   it('AC-PAG-05 clicking a page button emits update:page with that number', async () => {

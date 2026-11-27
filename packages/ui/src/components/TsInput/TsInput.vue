@@ -135,6 +135,8 @@ defineExpose({ focus })
       </span>
     </div>
     <p v-if="hint" :id="hintId" class="text-sm text-fg-muted">{{ hint }}</p>
-    <p v-if="error" :id="errorId" role="alert" class="text-sm font-medium text-danger">{{ error }}</p>
+    <p v-if="error" :id="errorId" role="alert" class="text-sm font-medium text-danger">
+      {{ error }}
+    </p>
   </div>
 </template>

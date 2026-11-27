@@ -16,7 +16,12 @@ const meta = {
     setup() {
       const { toast } = useToast()
       const show = (variant: 'neutral' | 'success' | 'danger') =>
-        toast({ title: `A ${variant} toast`, description: 'Triggered from the story.', variant, duration: 0 })
+        toast({
+          title: `A ${variant} toast`,
+          description: 'Triggered from the story.',
+          variant,
+          duration: 0,
+        })
       return { args, show, btn }
     },
     template: `
@@ -37,7 +42,9 @@ export const Default: Story = {}
 export const CustomLabel: Story = { args: { label: 'Alerts' } }
 
 export const Dark: Story = {
-  decorators: [() => ({ template: '<div data-theme="dark" class="min-h-64 bg-bg"><story /></div>' })],
+  decorators: [
+    () => ({ template: '<div data-theme="dark" class="min-h-64 bg-bg"><story /></div>' }),
+  ],
 }
 
 export const TriggerAndDismiss: Story = {

@@ -30,12 +30,15 @@ export const CustomTrigger: Story = {
   render: (args) => ({
     components: { TsDropdownMenu },
     setup: () => ({ args }),
-    template: '<TsDropdownMenu v-bind="args"><template #trigger><span>Account</span></template></TsDropdownMenu>',
+    template:
+      '<TsDropdownMenu v-bind="args"><template #trigger><span>Account</span></template></TsDropdownMenu>',
   }),
 }
 
 export const Dark: Story = {
-  decorators: [() => ({ template: '<div data-theme="dark" class="min-h-56 p-6 bg-bg"><story /></div>' })],
+  decorators: [
+    () => ({ template: '<div data-theme="dark" class="min-h-56 p-6 bg-bg"><story /></div>' }),
+  ],
 }
 
 export const KeyboardSelect: Story = {

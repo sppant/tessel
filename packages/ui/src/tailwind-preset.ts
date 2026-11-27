@@ -53,6 +53,7 @@ const preset: Partial<Config> = {
         sm: 'var(--ts-shadow-sm)',
         md: 'var(--ts-shadow-md)',
         lg: 'var(--ts-shadow-lg)',
+        glow: 'var(--ts-shadow-glow)',
         focus: 'var(--ts-shadow-focus)',
       },
       fontSize,

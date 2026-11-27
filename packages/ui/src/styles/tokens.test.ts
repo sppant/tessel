@@ -67,6 +67,7 @@ const themed = [
   '--ts-shadow-sm',
   '--ts-shadow-md',
   '--ts-shadow-lg',
+  '--ts-shadow-glow',
   '--ts-shadow-focus',
 ]
 const shared = [
@@ -133,7 +134,7 @@ describe('tokens.css', () => {
     expect(topLevelRules(css).some((r) => r.selectors.join() === '[data-theme="dark"]')).toBe(true)
   })
 
-  // accent-fg is dark ink on saffron in both themes, so it is intentionally identical.
+  // accent-fg is dark ink on orange in both themes, so it is intentionally identical.
   it('AC-THEME-01 dark overrides every themed variable with a different value', () => {
     for (const name of themed.filter(
       (n) => n.startsWith('--ts-color-') && n !== '--ts-color-accent-fg',

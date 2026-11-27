@@ -2,3 +2,11 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer components {
+  /* Headings: heavy and tightly tracked. Utilities (font-medium etc.) still override this. */
+  .font-display {
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+}

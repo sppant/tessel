@@ -1,0 +1,190 @@
+/* Layout for the demo only. The library stylesheet ships just the utilities the components use,
+   so everything here is written against the --ts-* tokens. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: rgb(var(--ts-color-bg));
+  color: rgb(var(--ts-color-fg));
+  font-family: var(--ts-font-sans);
+  font-size: var(--ts-text-base);
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--ts-font-display);
+  font-weight: 600;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--ts-space-4);
+  top: -4rem;
+  padding: var(--ts-space-2) var(--ts-space-4);
+  border-radius: var(--ts-radius-md);
+  background: rgb(var(--ts-color-primary));
+  color: rgb(var(--ts-color-primary-fg));
+}
+
+.skip-link:focus {
+  top: var(--ts-space-4);
+  z-index: 10;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ts-space-4);
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: var(--ts-space-4) var(--ts-space-4) 0;
+}
+
+.brand {
+  font-family: var(--ts-font-display);
+  font-size: var(--ts-text-xl);
+  font-weight: 600;
+}
+
+.theme-toggle {
+  font: inherit;
+  font-size: var(--ts-text-sm);
+  padding: var(--ts-space-2) var(--ts-space-4);
+  border-radius: var(--ts-radius-full);
+  border: 1px solid rgb(var(--ts-color-border-strong));
+  background: rgb(var(--ts-color-surface));
+  color: rgb(var(--ts-color-fg));
+  cursor: pointer;
+  transition: background-color var(--ts-duration-fast) var(--ts-ease-standard);
+}
+
+.theme-toggle:hover {
+  background: rgb(var(--ts-color-subtle));
+}
+
+.theme-toggle[aria-pressed='true'] {
+  background: rgb(var(--ts-color-primary));
+  border-color: rgb(var(--ts-color-primary));
+  color: rgb(var(--ts-color-primary-fg));
+}
+
+.theme-toggle:focus-visible,
+.skip-link:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px rgb(var(--ts-color-bg)), 0 0 0 4px rgb(var(--ts-color-focus));
+}
+
+.app-main {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: var(--ts-space-8) var(--ts-space-4) var(--ts-space-16);
+  display: grid;
+  gap: var(--ts-space-6);
+}
+
+.page-title {
+  font-size: var(--ts-text-3xl);
+}
+
+.page-lead {
+  margin: var(--ts-space-2) 0 0;
+  color: rgb(var(--ts-color-fg-muted));
+}
+
+.panel {
+  display: grid;
+  gap: var(--ts-space-6);
+  padding-top: var(--ts-space-6);
+}
+
+.panel-heading {
+  font-size: var(--ts-text-xl);
+}
+
+.form-grid {
+  display: grid;
+  gap: var(--ts-space-5);
+  max-width: 32rem;
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ts-space-3);
+  align-items: center;
+}
+
+.stack {
+  display: grid;
+  gap: var(--ts-space-4);
+}
+
+.table-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ts-space-4);
+}
+
+.muted {
+  color: rgb(var(--ts-color-fg-muted));
+  font-size: var(--ts-text-sm);
+  margin: 0;
+}
+
+.member-name {
+  font-weight: 500;
+}
+
+.row-action {
+  font: inherit;
+  font-size: var(--ts-text-sm);
+  padding: var(--ts-space-1) var(--ts-space-3);
+  border-radius: var(--ts-radius-md);
+  border: 1px solid rgb(var(--ts-color-danger));
+  background: transparent;
+  color: rgb(var(--ts-color-danger));
+  cursor: pointer;
+}
+
+.row-action:hover {
+  background: rgb(var(--ts-color-danger-subtle));
+}
+
+.row-action:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px rgb(var(--ts-color-bg)), 0 0 0 4px rgb(var(--ts-color-focus));
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--ts-space-3);
+}
+
+[tabindex='-1']:focus {
+  outline: none;
+}

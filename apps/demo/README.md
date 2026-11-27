@@ -24,10 +24,10 @@ What to look at:
 
 ## Using Tessel in Nuxt
 
-**1. Install.** `@tessel/ui` has `vue` as a peer dependency (Nuxt provides it). Add the two self-hosted fonts if you want the intended look:
+**1. Install.** `@tessel/ui` has `vue` as a peer dependency (Nuxt provides it). Add the self-hosted font if you want the intended look:
 
 ```sh
-pnpm add @tessel/ui @fontsource-variable/fraunces @fontsource-variable/figtree
+pnpm add @tessel/ui @fontsource-variable/inter
 ```
 
 In this monorepo the dependency is `"@tessel/ui": "workspace:*"`.
@@ -39,8 +39,7 @@ In this monorepo the dependency is `"@tessel/ui": "workspace:*"`.
 export default defineNuxtConfig({
   ssr: true,
   css: [
-    '@fontsource-variable/fraunces',
-    '@fontsource-variable/figtree',
+    '@fontsource-variable/inter',
     '@tessel/ui/style.css', // tokens, themes and the utilities the components use
   ],
   build: { transpile: ['@tessel/ui'] },

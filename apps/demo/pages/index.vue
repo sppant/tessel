@@ -203,7 +203,8 @@ function confirmRemove(): void {
 
 <template>
   <div class="stack">
-    <div>
+    <div class="page-header">
+      <TsBadge variant="primary">Tessel demo</TsBadge>
       <h1 class="page-title">Settings</h1>
       <p class="page-lead">Manage your profile, your team and how you hear from us.</p>
     </div>

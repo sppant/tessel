@@ -4,12 +4,7 @@ export default defineNuxtConfig({
   devtools: { enabled: false },
   telemetry: false,
   // Fonts first, then the library stylesheet (tokens + component utilities), then the demo's own layout CSS.
-  css: [
-    '@fontsource-variable/fraunces',
-    '@fontsource-variable/figtree',
-    '@tessel/ui/style.css',
-    '~/assets/main.css',
-  ],
+  css: ['@fontsource-variable/inter', '@tessel/ui/style.css', '~/assets/main.css'],
   build: {
     transpile: ['@tessel/ui'],
   },

@@ -11,11 +11,11 @@ export type AppTheme = 'light' | 'dark'
  */
 export function useAppTheme() {
   const cookie = useCookie<AppTheme>('ts-theme', {
-    default: () => 'light',
+    default: () => 'dark',
     sameSite: 'lax',
     maxAge: 60 * 60 * 24 * 365,
   })
-  const theme = computed<AppTheme>(() => (cookie.value === 'dark' ? 'dark' : 'light'))
+  const theme = computed<AppTheme>(() => (cookie.value === 'light' ? 'light' : 'dark'))
 
   // Rendered into the HTML on the server and kept in sync on the client.
   useHead({ htmlAttrs: { 'data-theme': theme } })

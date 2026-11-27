@@ -13,11 +13,11 @@ test('AC-NUXT-02 theme toggle switches data-theme and persists across reloads', 
 }) => {
   await page.goto(`${DEMO}/`)
   const html = page.locator('html')
-  await expect(html).toHaveAttribute('data-theme', 'light')
+  await expect(html).toHaveAttribute('data-theme', 'dark')
   await page.getByTestId('theme-toggle').click()
-  await expect(html).toHaveAttribute('data-theme', 'dark')
+  await expect(html).toHaveAttribute('data-theme', 'light')
   await page.reload()
-  await expect(html).toHaveAttribute('data-theme', 'dark')
+  await expect(html).toHaveAttribute('data-theme', 'light')
 })
 
 for (const theme of ['light', 'dark'] as const) {

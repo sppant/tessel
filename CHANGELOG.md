@@ -4,6 +4,12 @@ All notable changes are recorded here by hand. The format follows [Keep a Change
 
 ## [Unreleased]
 
+### Changed
+
+- Visual redesign: deep green-black surfaces with flat 1px borders, a neon green primary with a soft glow (deeper green in the light theme), an orange accent, ~12px radii, and heavy tightly tracked Inter type (replaces the warm paper / Fraunces / Figtree look). Added the `--ts-shadow-glow` token and `shadow-glow` utility.
+- Storybook and the Nuxt demo now default to the dark theme; the library itself still defaults to light when no `data-theme` is set.
+- Demo: floating bordered header, grid-and-glow background and a centred hero heading.
+
 ### Added
 
 - `@tessel/ui`: 15 accessible Vue 3 components: Button, Input, Textarea, Select, Checkbox, Switch, Modal, Tabs, Tooltip, Dropdown Menu, Toast (`TsToaster` and `useToast`), Table, Pagination, Badge, Card.

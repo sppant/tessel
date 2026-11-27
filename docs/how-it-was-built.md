@@ -47,6 +47,10 @@ Every agent was told which files it owned, to leave `index.ts`, specs and other 
 - Unit (a) kept `--ts-color-accent-fg` identical in both themes (dark ink on saffron); its theme-difference test exempts that one token and says why.
 - Storybook stories were typechecked by the agents but not run until the maintainer built and scanned them after merging. The agents could not see rendered output because the tokens and preset were on a different branch; the first look at the real visuals was after the merge.
 
+## Redesign after the first release
+
+After the first publish the visual identity was changed to follow the look of a reference product site (dark green-black surfaces, neon green accent, heavy Inter headings, bordered cards). Because components only use semantic token utilities, most of the change was the token file; Button, Badge and Card got small class changes, and the demo got new layout CSS. The existing contrast test, 300 unit tests and the Playwright axe scan of every story were rerun against the new palette and passed. One test needed a value change, not a weaker assertion: the orange accent was initially identical in both themes, which the "dark differs from light" test rejected, so the light value was adjusted. The e2e theme test was updated because the demo now defaults to dark.
+
 ## What has not been done
 
 - No manual testing with a screen reader. Automated axe checks and keyboard tests cannot replace it.

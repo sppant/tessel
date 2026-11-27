@@ -3,7 +3,7 @@
 This file is the interface between independently built parts. If you change it, change the code and tests in the same commit.
 
 ## Identity
-Direction: **warm paper and deep ink-green**. Warm off-white surfaces, near-black warm ink, a deep green primary and a saffron accent used sparingly. Soft, layered warm-tinted shadows. Medium-soft radii (tile-like). Headings in Fraunces (soft serif), UI text in Figtree, both self-hosted via `@fontsource-variable/*` (loaded by Storybook and the demo, not by the library CSS; the library only declares font stacks with fallbacks). Motion: short (120–200 ms) ease-out "settle", and none under `prefers-reduced-motion`.
+Direction: **deep green-black and neon green**. Near-black green surfaces with flat 1px borders, a single neon green primary (deeper green in light theme) with a soft glow on primary actions, an orange accent used sparingly, heavy tightly tracked Inter type (self-hosted via `@fontsource-variable/inter`, loaded by Storybook and the demo, not by the library CSS), ~12px radii. Motion: short (120–200 ms) ease-out, and none under `prefers-reduced-motion`.
 
 ## Package layout
 ```

@@ -53,8 +53,7 @@ Link `packages/ui` into your app, for example with `pnpm add link:../tessel/pack
 ```ts
 // main.ts
 import '@tessel/ui/style.css' // tokens, themes and the utilities the components use
-import '@fontsource-variable/fraunces' // optional: the intended type pairing
-import '@fontsource-variable/figtree'
+import '@fontsource-variable/inter' // optional: the intended typeface
 ```
 
 ```vue
@@ -86,7 +85,7 @@ Switch themes by setting `data-theme="dark"` (or `"light"`) on `<html>` or any a
 // nuxt.config.ts
 export default defineNuxtConfig({
   ssr: true,
-  css: ['@fontsource-variable/fraunces', '@fontsource-variable/figtree', '@tessel/ui/style.css'],
+  css: ['@fontsource-variable/inter', '@tessel/ui/style.css'],
   build: { transpile: ['@tessel/ui'] },
 })
 ```
@@ -120,7 +119,7 @@ All styling comes from CSS variables in [`packages/ui/src/styles/tokens.css`](pa
 | Type   | `--ts-font-{sans,display,mono}`, `--ts-text-*`, `--ts-leading-*`                                                                       |
 | Motion | `--ts-duration-{fast,base,slow}`, `--ts-ease-standard`                                                                                 |
 
-Identity: warm paper surfaces, deep ink-green primary, saffron accent used sparingly, Fraunces for display and Figtree for UI text. The complete list, with live swatches, is on the Design Tokens page in Storybook.
+Identity: deep green-black surfaces with flat borders, one neon green primary with a soft glow (a deeper green in light theme), an orange accent used sparingly, and heavy, tightly tracked Inter type. The complete list, with live swatches, is on the Design Tokens page in Storybook.
 
 ## Run it
 

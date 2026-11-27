@@ -1,14 +1,14 @@
 import type { StorybookConfig } from '@storybook/vue3-vite'
 import vue from '@vitejs/plugin-vue'
 import { mergeConfig } from 'vite'
-import type { Plugin, PluginOption } from 'vite'
+import type { PluginOption } from 'vite'
 
-// Node global; the package tsconfig only loads the Vite client types.
-declare const process: { env: Record<string, string | undefined> }
-
+/** True if any (possibly nested) plugin entry is the Vue SFC plugin. */
 function hasVuePlugin(plugins: PluginOption[] | undefined): boolean {
-  const flat = (plugins ?? []).flat(Infinity) as (Plugin | false | null | undefined)[]
-  return flat.some((p) => Boolean(p) && (p as Plugin).name === 'vite:vue')
+  return (plugins ?? []).some((entry) => {
+    if (Array.isArray(entry)) return hasVuePlugin(entry)
+    return Boolean(entry) && (entry as { name?: string }).name === 'vite:vue'
+  })
 }
 
 const config: StorybookConfig = {
